@@ -52,7 +52,12 @@ jobs:
             CONFIG_TARGET_ROOTFS_INITRAMFS=y \
             CONFIG_PACKAGE_kmod-tun=y \
             CONFIG_PACKAGE_zerotier=y \
-            CONFIG_PACKAGE_luci-app-zerotier=y > .config
+            CONFIG_PACKAGE_luci-app-zerotier=y \
+            CONFIG_PACKAGE_kmod-usb-storage=y \
+            CONFIG_PACKAGE_kmod-usb-storage-uas=y \
+            CONFIG_PACKAGE_kmod-fs-ext4=y \
+            CONFIG_PACKAGE_kmod-fs-vfat=y \
+            CONFIG_PACKAGE_block-mount=y > .config
           make defconfig
 
       - name: Build
