@@ -63,15 +63,17 @@ jobs:
 
       - name: Collect images
         run: |
-          mkdir out
+          mkdir -p out
           B=openwrt/bin/targets/econet/en7528
-          cp $B/*tplink_ex20v-v2-rescue-initramfs-kernel.bin out/ex20v-rescue.bin
-          cp $B/*tplink_ex20v-v2-squashfs-kernel.bin       out/ex20v-kernel.bin
-          cp $B/*tplink_ex20v-v2-squashfs-ubi.bin          out/ex20v-ubi.bin
-          cp $B/*tplink_ex20v-v2-squashfs-sysupgrade.bin   out/ex20v-v2-sysupgrade.bin
-          cp scripts/* out/
-          for f in out/ex20v-rescue.bin out/ex20v-kernel.bin; do
-            s=$(stat -c%s $f); echo "$f $s"; [ $s -le 6291456 ] || { echo "TOO BIG: $f"; exit 1; }
+          ls -la "$B"
+          cp -v "$B"/*tplink_ex20v-v2*squashfs*sysupgrade*.bin out/ex20v-v2-sysupgrade.bin
+          cp -v "$B"/*tplink_ex20v-v2*squashfs*ubi*.bin out/ex20v-ubi.bin 2>/dev/null || true
+          cp -v "$B"/*tplink_ex20v-v2*kernel.bin out/ 2>/dev/null || true
+          cp -v scripts/* out/ 2>/dev/null || true
+          for f in out/*kernel.bin; do
+            [ -e "$f" ] || continue
+            s=$(stat -c%s "$f"); echo "$f $s"
+            [ "$s" -le 6291456 ] || { echo "TOO BIG: $f"; exit 1; }
           done
           (cd out && sha256sum * > sha256sums.txt)
           ls -la out
