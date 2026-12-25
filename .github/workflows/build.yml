@@ -49,7 +49,10 @@ jobs:
             CONFIG_TARGET_PER_DEVICE_ROOTFS=y \
             CONFIG_TARGET_DEVICE_econet_en7528_DEVICE_tplink_ex20v-v2=y \
             CONFIG_TARGET_DEVICE_econet_en7528_DEVICE_tplink_ex20v-v2-rescue=y \
-            CONFIG_TARGET_ROOTFS_INITRAMFS=y > .config
+            CONFIG_TARGET_ROOTFS_INITRAMFS=y \
+            CONFIG_PACKAGE_kmod-tun=y \
+            CONFIG_PACKAGE_zerotier=y \
+            CONFIG_PACKAGE_luci-app-zerotier=y > .config
           make defconfig
 
       - name: Build
